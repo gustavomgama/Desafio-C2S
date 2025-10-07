@@ -13,6 +13,9 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 gem "kamal", require: false
 gem "thruster", require: false
+gem "sidekiq"
+gem "redis"
+gem "mail"
 # gem "bcrypt", "~> 3.1.7"
 # gem "image_processing", "~> 1.2"
 
@@ -24,4 +27,5 @@ end
 
 group :development do
   gem "web-console"
+  gem "rspec-rails", "> 8"
 end
