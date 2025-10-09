@@ -58,11 +58,21 @@ class EmailProcessor
   end
 
   def process_log(data:, error:, status:)
-    ProcessLog.create!(
+    log = ProcessLog.create!(
       eml_file: @eml_file,
-      data:,
-      error:,
-      status:
+      data: data,
+      error: error,
+      status: status
     )
+
+    if File.exist?(@eml_file)
+      log.eml_attachment.attach(
+        io: File.open(@eml_file),
+        filename: File.basename(@eml_file),
+        content_type: "message/rfc822"
+      )
+    end
+
+    log
   end
 end
