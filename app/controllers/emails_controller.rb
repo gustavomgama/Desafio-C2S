@@ -7,13 +7,12 @@ class EmailsController < ApplicationController
       filename = uploaded_file.original_filename
       file_data = uploaded_file.read
 
-      EmailProcessor.new(file_data, filename, uploaded_file).process
+      EmailProcessingJob.perform_later(file_data, filename)
 
-      flash[:notice] = "Arquivo enviado e processado com sucesso."
       redirect_to customers_path
     else
       flash[:alert] = "Selecione um arquivo .eml para upload."
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 end

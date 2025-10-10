@@ -1,0 +1,10 @@
+:concurrency: 5
+:timeout: 30
+
+:queues:
+  - default
+
+:development:
+  :concurrency: 2
+
+:max_retries: 3

@@ -65,9 +65,7 @@ class EmailProcessor
       status: status
     )
 
-    if @uploaded_file && log.respond_to?(:eml_file)
-      log.eml_file.attach(io: StringIO.new(@email_data), filename: @eml_file, content_type: "message/rfc822")
-    end
+    log.eml_file.attach(io: StringIO.new(@email_data), filename: @eml_file, content_type: "message/rfc822")
 
     log
   end

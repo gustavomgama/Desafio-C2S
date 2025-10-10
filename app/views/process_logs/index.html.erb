@@ -14,7 +14,7 @@
     <tbody>
       <% @logs.each do |log| %>
         <tr>
-          <td><%= log.eml_file.blob.filename %></td>
+          <td><%= log.eml_file&.blob&.filename %></td>
           <td><%= log.status %></td>
           <td><%= log.error ? "Sim" : "Não" %></td>
           <td><pre><%= JSON.pretty_generate(log.data) %></pre></td>
