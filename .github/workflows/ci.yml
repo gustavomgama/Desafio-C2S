@@ -7,6 +7,16 @@ on:
 jobs:
   scan_ruby:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        ports: [5432:5432]
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: desafio_c2s_test
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 10s --health-timeout 5s --health-retries 5
 
     steps:
       - name: Checkout code
@@ -22,7 +32,11 @@ jobs:
         run: bin/brakeman --no-pager
 
       - name: Run tests
-        run: bundle exec rspec
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/desafio_c2s_test
+        run: |
+          bin/rails db:prepare
+          bundle exec rspec
 
   lint:
     runs-on: ubuntu-latest
