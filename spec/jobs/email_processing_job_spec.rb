@@ -12,6 +12,7 @@ RSpec.describe EmailProcessingJob, type: :job do
 
   it "calls EmailProcessor with correct arguments" do
     expect_any_instance_of(EmailProcessor).to receive(:process)
+
     described_class.new.perform(email_data, filename)
   end
 end

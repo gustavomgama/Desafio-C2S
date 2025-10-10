@@ -61,12 +61,14 @@ RSpec.describe EmailProcessor do
         expect { processor.process }.to change { ProcessLog.count }.by(1)
 
         log = ProcessLog.last
+
         expect(log.error).to be false
         expect(log.status).to eq("File has been processed successfully")
       end
 
       it "returns success hash" do
         result = processor.process
+
         expect(result[:success]).to be true
       end
 
@@ -82,6 +84,7 @@ RSpec.describe EmailProcessor do
 
       it "includes customer_id in log" do
         processor.process
+
         log = ProcessLog.last
         customer = Customer.last
 
@@ -100,6 +103,7 @@ RSpec.describe EmailProcessor do
         expect { processor.process }.to change { ProcessLog.count }.by(1)
 
         log = ProcessLog.last
+
         expect(log.error).to be true
         expect(log.status).to eq("Parser not found for sender")
         expect(log.data).to eq({})
@@ -107,6 +111,7 @@ RSpec.describe EmailProcessor do
 
       it "returns failure hash" do
         result = processor.process
+
         expect(result[:success]).to be false
       end
     end
@@ -122,12 +127,14 @@ RSpec.describe EmailProcessor do
         expect { processor.process }.to change { ProcessLog.count }.by(1)
 
         log = ProcessLog.last
+
         expect(log.error).to be true
         expect(log.status).to eq("No contact info found")
       end
 
       it "returns failure hash" do
         result = processor.process
+
         expect(result[:success]).to be false
       end
     end
@@ -145,12 +152,14 @@ RSpec.describe EmailProcessor do
         expect { processor.process }.to change { ProcessLog.count }.by(1)
 
         log = ProcessLog.last
+
         expect(log.error).to be true
         expect(log.status).to match(/Processing failed: Test error/)
       end
 
       it "returns failure hash" do
         result = processor.process
+
         expect(result[:success]).to be false
       end
 
@@ -193,6 +202,7 @@ RSpec.describe EmailProcessor do
 
     it "returns persisted customer" do
       customer = processor.send(:create_customer, data)
+
       expect(customer).to be_persisted
     end
 
@@ -209,13 +219,14 @@ RSpec.describe EmailProcessor do
     let(:data) { { test: "value" } }
 
     it "creates log record" do
-      expect do
+      expect {
         processor.send(:process_log, data: data, error: false, status: "OK")
-      end.to change { ProcessLog.count }.by(1)
+      }.to change { ProcessLog.count }.by(1)
     end
 
     it "stores all attributes" do
       processor.send(:process_log, data: data, error: false, status: "OK")
+
       log = ProcessLog.last
 
       expect(log.eml_file.blob.filename.to_s).to eq(eml_file)

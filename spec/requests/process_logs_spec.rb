@@ -13,7 +13,9 @@ RSpec.describe "ProcessLogs", type: :request do
     end
       it "renders with no logs" do
         ProcessLog.delete_all
+
         get process_logs_path
+        
         expect(response).to have_http_status(:ok)
         expect(response.body).to include("Logs de Processamento")
       end
