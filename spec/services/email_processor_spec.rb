@@ -218,7 +218,7 @@ RSpec.describe EmailProcessor do
       processor.send(:process_log, data: data, error: false, status: "OK")
       log = ProcessLog.last
 
-      expect(log.eml_file).to eq(eml_file)
+      expect(log.eml_file.blob.filename.to_s).to eq(eml_file)
       expect(log.data).to eq({ "test" => "value" })
       expect(log.error).to be false
       expect(log.status).to eq("OK")
