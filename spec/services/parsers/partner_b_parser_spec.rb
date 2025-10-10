@@ -72,7 +72,7 @@ RSpec.describe Parsers::PartnerBParser do
       let(:email_data) do
         "From: contato@parceiroB.com\nTo: vendas@suaempresa.com\nSubject: Teste\n\nMensagem."
       end
-      
+
       subject(:parser) { described_class.new(email_data) }
       let(:result) { parser.parse }
 
