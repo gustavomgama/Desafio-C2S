@@ -1,9 +1,10 @@
 class EmailProcessor
   attr_reader :mail
 
-  def initialize(email_data, eml_file)
+  def initialize(email_data, eml_file, uploaded_file = nil)
     @email_data = email_data
     @eml_file = eml_file
+    @uploaded_file = uploaded_file
     @mail = Mail.read_from_string(email_data)
   end
 
@@ -59,18 +60,13 @@ class EmailProcessor
 
   def process_log(data:, error:, status:)
     log = ProcessLog.create!(
-      eml_file: @eml_file,
       data: data,
       error: error,
       status: status
     )
 
-    if File.exist?(@eml_file)
-      log.eml_attachment.attach(
-        io: File.open(@eml_file),
-        filename: File.basename(@eml_file),
-        content_type: "message/rfc822"
-      )
+    if @uploaded_file && log.respond_to?(:eml_file)
+      log.eml_file.attach(io: StringIO.new(@email_data), filename: @eml_file, content_type: "message/rfc822")
     end
 
     log

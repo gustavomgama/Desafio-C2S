@@ -1,0 +1,31 @@
+<div class="container mt-5">
+  <h1>Logs de Processamento</h1>
+  <table class="table table-striped mt-4">
+    <thead>
+      <tr>
+        <th>Arquivo</th>
+        <th>Status</th>
+        <th>Erro?</th>
+        <th>Dados Extraídos</th>
+        <th>Criado em</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @logs.each do |log| %>
+        <tr>
+          <td><%= log.eml_file.blob.filename %></td>
+          <td><%= log.status %></td>
+          <td><%= log.error ? "Sim" : "Não" %></td>
+          <td><pre><%= JSON.pretty_generate(log.data) %></pre></td>
+          <td><%= l(log.created_at, format: :short) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="mt-4">
+    <%= link_to "Upload de .eml", new_email_path, class: "btn btn-outline-primary me-2" %>
+    <%= link_to "Ver Customers", customers_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>

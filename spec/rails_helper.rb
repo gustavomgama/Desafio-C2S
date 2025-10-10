@@ -9,10 +9,6 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 
 require 'rspec/rails'
 
-Dir[Rails.root.join('app/services/parsers/**/*_parser.rb')].each do |parser_file|
-  require parser_file
-end
-
 begin
   ActiveRecord::Migration.maintain_test_schema!
 rescue ActiveRecord::PendingMigrationError => e

@@ -30,9 +30,9 @@ module Parsers
     def body
       @body ||=
         if mail.multipart?
-          mail.text_part&.decoded || mail.body.decoded
+          (mail.text_part&.decoded || mail.body.decoded).to_s.force_encoding("UTF-8")
         else
-          mail.body.decoded
+          mail.body.decoded.to_s.force_encoding("UTF-8")
         end
     end
   end

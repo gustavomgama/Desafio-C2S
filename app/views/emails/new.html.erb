@@ -1,0 +1,23 @@
+<div class="container mt-5">
+  <h1>Upload de Arquivo .eml</h1>
+
+  <%= form_with url: emails_path, local: true, html: { multipart: true, class: "mt-4" } do |form| %>
+    <div class="mb-3">
+      <%= form.label :email_file, "Selecione o arquivo .eml", class: "form-label" %>
+      <%= form.file_field :email_file, class: "form-control" %>
+    </div>
+
+    <%= form.submit "Enviar e Processar", class: "btn btn-primary" %>
+  <% end %>
+
+  <div class="mt-4">
+    <%= link_to "Ver Customers", customers_path, class: "btn btn-outline-secondary me-2" %>
+    <%= link_to "Ver Logs de Processamento", process_logs_path, class: "btn btn-outline-secondary" %>
+  </div>
+
+  <% if flash[:notice] %>
+    <div class="alert alert-success mt-3"><%= flash[:notice] %></div>
+  <% elsif flash[:alert] %>
+    <div class="alert alert-danger mt-3"><%= flash[:alert] %></div>
+  <% end %>
+</div>
