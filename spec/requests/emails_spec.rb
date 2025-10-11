@@ -41,6 +41,8 @@ RSpec.describe "Emails", type: :request do
     end
 
     it "handles large file uploads gracefully" do
+      expect(EmailProcessingJob).to receive(:perform_async).once
+
       large_content = "A" * 5.megabytes
       large_file = Tempfile.new([ "large", ".eml" ])
       large_file.write(large_content)
@@ -55,6 +57,8 @@ RSpec.describe "Emails", type: :request do
     end
 
     it "handles corrupted file uploads gracefully" do
+      expect(EmailProcessingJob).to receive(:perform_async).once
+
       corrupted = Tempfile.new([ "corrupt", ".eml" ])
       corrupted.write("\x00\x00\x00\x00")
       corrupted.rewind
