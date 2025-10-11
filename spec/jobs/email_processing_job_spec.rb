@@ -6,7 +6,7 @@ RSpec.describe EmailProcessingJob, type: :job do
 
   it "enqueues and processes the job" do
     expect(EmailProcessingJob).to receive(:perform_async).with(email_data, filename)
-    
+
     described_class.perform_async(email_data, filename)
   end
 
