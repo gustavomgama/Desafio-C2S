@@ -10,6 +10,7 @@ class EmailsController < ApplicationController
 
       unless filename.downcase.end_with?(".eml") && content_type == "message/rfc822"
         flash[:alert] = "O arquivo deve ser um .eml válido."
+
         render :new, status: :unprocessable_content and return
       end
 
@@ -18,6 +19,7 @@ class EmailsController < ApplicationController
       redirect_to customers_path
     else
       flash[:alert] = "Selecione um arquivo .eml para upload."
+
       render :new, status: :unprocessable_content
     end
   end
