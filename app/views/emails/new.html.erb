@@ -14,10 +14,4 @@
     <%= link_to "Ver Clientes", customers_path, class: "btn btn-outline-secondary me-2" %>
     <%= link_to "Ver Logs de Processamento", process_logs_path, class: "btn btn-outline-secondary" %>
   </div>
-
-  <% if flash[:notice] %>
-    <div class="alert alert-success mt-3"><%= flash[:notice] %></div>
-  <% elsif flash[:alert] %>
-    <div class="alert alert-danger mt-3"><%= flash[:alert] %></div>
-  <% end %>
 </div>

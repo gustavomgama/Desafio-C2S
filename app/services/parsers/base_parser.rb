@@ -20,7 +20,7 @@ module Parsers
     end
 
     def parse
-      raise NotImplementedError, "#{self.class} must implement #parse method"
+      raise NotImplementedError, "#{self.class} deve implementar método #parse"
     end
 
     def contact_info?(data)

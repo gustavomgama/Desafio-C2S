@@ -14,7 +14,7 @@ class EmailsController < ApplicationController
         render :new, status: :unprocessable_content and return
       end
 
-      EmailProcessingJob.perform_later(file_data, filename)
+      EmailProcessingJob.perform_async(file_data, filename)
 
       redirect_to customers_path
     else

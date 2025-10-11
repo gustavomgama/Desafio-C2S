@@ -1,5 +1,6 @@
 <div class="container mt-5">
   <h1>Logs de Processamento</h1>
+
   <table class="table table-striped mt-4">
     <thead>
       <tr>
@@ -19,6 +20,11 @@
           <td><%= log.error ? "Sim" : "Não" %></td>
           <td><pre><%= JSON.pretty_generate(log.data) %></pre></td>
           <td><%= l(log.created_at, format: :short) %></td>
+          <td>
+            <% if log.eml_file.attached? %>
+              <%= button_to "Reprocessar", reprocess_process_log_path(log), method: :post, class: "btn btn-sm btn-outline-primary" %>
+            <% end %>
+          </td>
         </tr>
       <% end %>
     </tbody>
