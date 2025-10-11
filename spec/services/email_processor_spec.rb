@@ -63,7 +63,7 @@ RSpec.describe EmailProcessor do
         log = ProcessLog.last
 
         expect(log.error).to be false
-        expect(log.status).to eq("File has been processed successfully")
+        expect(log.status).to eq("Arquivo processado com sucesso")
       end
 
       it "returns success hash" do
@@ -105,7 +105,7 @@ RSpec.describe EmailProcessor do
         log = ProcessLog.last
 
         expect(log.error).to be true
-        expect(log.status).to eq("Parser not found for sender")
+        expect(log.status).to eq("Parser não encontrado para o remetente")
         expect(log.data).to eq({})
       end
 
@@ -129,7 +129,7 @@ RSpec.describe EmailProcessor do
         log = ProcessLog.last
 
         expect(log.error).to be true
-        expect(log.status).to eq("No contact info found")
+        expect(log.status).to eq("Sem informações de contato")
       end
 
       it "returns failure hash" do
@@ -154,7 +154,7 @@ RSpec.describe EmailProcessor do
         log = ProcessLog.last
 
         expect(log.error).to be true
-        expect(log.status).to match(/Processing failed: Test error/)
+        expect(log.status).to match(/Falha no processamento: Test error/)
       end
 
       it "returns failure hash" do
@@ -203,15 +203,15 @@ RSpec.describe EmailProcessor do
     it "returns persisted customer" do
       customer = processor.send(:create_customer, data)
 
-      expect(customer).to be_persisted
+      expect(customer.first).to be_persisted
     end
 
     it "stores all attributes" do
       customer = processor.send(:create_customer, data)
 
-      expect(customer.name).to eq("Test")
-      expect(customer.email).to eq("test@example.com")
-      expect(customer.phone).to eq("123")
+      expect(customer.first.name).to eq("Test")
+      expect(customer.first.email).to eq("test@example.com")
+      expect(customer.first.phone).to eq("123")
     end
   end
 

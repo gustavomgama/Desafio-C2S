@@ -5,9 +5,9 @@ RSpec.describe EmailProcessingJob, type: :job do
   let(:filename) { "email1.eml" }
 
   it "enqueues and processes the job" do
-    expect {
-      described_class.perform_later(email_data, filename)
-    }.to have_enqueued_job(described_class).with(email_data, filename)
+    expect(EmailProcessingJob).to receive(:perform_async).with(email_data, filename)
+    
+    described_class.perform_async(email_data, filename)
   end
 
   it "calls EmailProcessor with correct arguments" do

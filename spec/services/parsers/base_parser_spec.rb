@@ -42,7 +42,7 @@ RSpec.describe Parsers::BaseParser do
       it "raises NotImplementedError" do
         expect { parser.parse }.to raise_error(
           NotImplementedError,
-          /must implement #parse method/
+          /deve implementar método #parse/
         )
       end
 

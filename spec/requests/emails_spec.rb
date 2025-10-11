@@ -15,9 +15,9 @@ RSpec.describe "Emails", type: :request do
     let(:file) { fixture_file_upload(file_path, "message/rfc822") }
 
     it "enqueues EmailProcessingJob and redirects" do
-      expect {
-        post emails_path, params: { email_file: file }
-      }.to have_enqueued_job(EmailProcessingJob)
+      expect(EmailProcessingJob).to receive(:perform_async).once
+
+      post emails_path, params: { email_file: file }
 
       expect(response).to redirect_to(customers_path)
 
